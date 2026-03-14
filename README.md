@@ -2,8 +2,6 @@
 
 `corobooru` is a web app for creating personal imageboards
 
-Since mid-2025, development of `corobooru` has been on hiatus
-
 ## Features
 - Register with a valid email address and get your own imageboard
 - Intuitively create dynamic collections from your images by selecting tags
