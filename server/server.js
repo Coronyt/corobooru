@@ -12,11 +12,11 @@ const mult_routes = require("./routes/mult-routes");
 const app = express();
 
 // Connecting to MongoDB
-mongoose.connect(process.env.CLUSTER)
+mongoose.connect(import.meta.env.CLUSTER)
     .then(() => {
         // Listening at .env port
-        app.listen(process.env.PORT, () => {
-            console.log("Listening at port " + process.env.PORT);
+        app.listen(import.meta.env.PORT, () => {
+            console.log("Listening at port " + import.meta.env.PORT);
         });
     })
     .catch((err) => {

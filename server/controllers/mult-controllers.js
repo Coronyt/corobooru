@@ -23,7 +23,7 @@ const assign_banner = async (req, res) => {
 const find_banner = async (req, res) => {
     try {
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "banners" });
         if (user.banner) {
             const _id = new mongoose.Types.ObjectId(`${user.banner}`);
@@ -59,7 +59,7 @@ const thumb_gen_aux = async (req, res, _id) => {
     try {
         // Open bucket to imgs_full dir in database
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "imgs_full" });
         // Read from stream into local buffer
         const rstream = bucket.openDownloadStream(_id);
@@ -125,7 +125,7 @@ const find_booru = async (req, res) => {
 const find_img_full = async (req, res) => {
     try {
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "imgs_full" });
         const _id = new mongoose.Types.ObjectId(`${req.params.id}`);
         const rstream = bucket.openDownloadStream(_id);
@@ -141,7 +141,7 @@ const find_img_full = async (req, res) => {
 const find_img_thumb = async (req, res) => {
     try {
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "imgs_thumb" });
         const rstream = bucket.openDownloadStreamByName(`thumbof_${req.params.id}`);
         rstream.on("end", () => {

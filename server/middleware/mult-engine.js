@@ -3,7 +3,7 @@ const { GridFsStorage } = require('multer-gridfs-storage');
 
 function upload(collection) {
     const storage = new GridFsStorage({
-        url: process.env.CLUSTER,
+        url: import.meta.env.CLUSTER,
         file: (req, file) => {
             return new Promise((resolve, _reject) => {
                 const fileInfo = {

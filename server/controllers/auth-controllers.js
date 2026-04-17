@@ -7,7 +7,7 @@ const jwt = require("jsonwebtoken");
 // Auxiliary function for creating user tokens
     // Accepts MongoDB ID as arg
 const sign_token = (_id) => {
-    return jwt.sign({_id}, process.env.SECRET, {expiresIn: "14d"});
+    return jwt.sign({_id}, import.meta.env.SECRET, {expiresIn: "14d"});
 }
 
 // Login user
