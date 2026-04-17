@@ -1,15 +1,22 @@
-const User = require("../models/User");
-const Booru = require("../models/Booru");
+// const User = require("../models/User");
+// const Booru = require("../models/Booru");
+import User from "../models/User.js";
+import Booru from "../models/Booru.js";
 
-const mongoose = require("mongoose");
+// const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
-const fs  = require("fs");
-const { Readable } = require("stream");
-const to_thumbnail = require("image-thumbnail");
+// const fs  = require("fs");
+// const { Readable } = require("stream");
+// const to_thumbnail = require("image-thumbnail");
+import fs from "fs";
+import Readable from "stream";
+import to_thumbnail from "image-thumbnail";
 
-const {
-    upload
-} = require("../middleware/mult-engine");
+// const {
+//     upload
+// } = require("../middleware/mult-engine");
+import { upload } from "../middleware/mult-engine.js";
 
 const assign_banner = async (req, res) => {
     try {
@@ -23,7 +30,7 @@ const assign_banner = async (req, res) => {
 const find_banner = async (req, res) => {
     try {
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "banners" });
         if (user.banner) {
             const _id = new mongoose.Types.ObjectId(`${user.banner}`);
@@ -59,7 +66,7 @@ const thumb_gen_aux = async (req, res, _id) => {
     try {
         // Open bucket to imgs_full dir in database
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "imgs_full" });
         // Read from stream into local buffer
         const rstream = bucket.openDownloadStream(_id);
@@ -125,7 +132,7 @@ const find_booru = async (req, res) => {
 const find_img_full = async (req, res) => {
     try {
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "imgs_full" });
         const _id = new mongoose.Types.ObjectId(`${req.params.id}`);
         const rstream = bucket.openDownloadStream(_id);
@@ -141,7 +148,7 @@ const find_img_full = async (req, res) => {
 const find_img_thumb = async (req, res) => {
     try {
         const user = await User.findOne({ username: req.params.user });
-        const local = await mongoose.createConnection(import.meta.env.CLUSTER).asPromise();
+        const local = await mongoose.createConnection(process.env.CLUSTER).asPromise();
         const bucket = new mongoose.mongo.GridFSBucket(local.db, { bucketName: "imgs_thumb" });
         const rstream = bucket.openDownloadStreamByName(`thumbof_${req.params.id}`);
         rstream.on("end", () => {
@@ -153,7 +160,17 @@ const find_img_thumb = async (req, res) => {
     }
 }
 
-module.exports = {
+// module.exports = {
+//     assign_banner,
+//     find_banner,
+//     set_booru_header,
+//     upload_to_booru,
+//     assign_to_booru,
+//     find_booru,
+//     find_img_full,
+//     find_img_thumb
+// }
+export {
     assign_banner,
     find_banner,
     set_booru_header,

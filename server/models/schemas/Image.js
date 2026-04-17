@@ -1,4 +1,5 @@
-const mongoose = require("mongoose");
+// const mongoose = require("mongoose");
+import mongoose from "mongoose";
 const Schema = mongoose.Schema;
 
 const img_schema = new Schema({
@@ -25,4 +26,5 @@ const img_schema = new Schema({
     },
 });
 
-module.exports = img_schema;
+// module.exports = img_schema;
+export default img_schema;

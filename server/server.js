@@ -1,22 +1,28 @@
-const express = require("express");
-const morgan = require("morgan");
-const mongoose = require("mongoose");
+// const express = require("express");
+// const morgan = require("morgan");
+// const mongoose = require("mongoose");
+import express from "express";
+import morgan from "morgan";
+import mongoose from "mongoose";
 
-require("dotenv").config();
+// require("dotenv").config();
+import "./env.js";
 
 // Importing Express route handlers
-const auth_routes = require("./routes/auth-routes");
-const mult_routes = require("./routes/mult-routes");
+// const auth_routes = require("./routes/auth-routes");
+// const mult_routes = require("./routes/mult-routes");
+import auth_routes from "./routes/auth-routes.js";
+import mult_routes from "./routes/mult-routes.js";
 
 // Creating Express app
 const app = express();
 
 // Connecting to MongoDB
-mongoose.connect(import.meta.env.CLUSTER)
+mongoose.connect(process.env.CLUSTER)
     .then(() => {
         // Listening at .env port
-        app.listen(import.meta.env.PORT, () => {
-            console.log("Listening at port " + import.meta.env.PORT);
+        app.listen(process.env.PORT, () => {
+            console.log("Listening at port " + process.env.PORT);
         });
     })
     .catch((err) => {

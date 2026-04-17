@@ -1,14 +1,19 @@
-const mongoose = require("mongoose");
+// const mongoose = require("mongoose");
+import mongoose from "mongoose";
 const Schema = mongoose.Schema;
 
-const Image = require("./schemas/Image");
-const Booru = require("./Booru");
+// const Image = require("./schemas/Image");
+// const Booru = require("./Booru");
+import Image from "./schemas/Image.js";
+import Booru from "./Booru.js";
 
 // Importing the third-party package "bcrypt" to handle password hashing
-const bcrypt = require("bcrypt");
+// const bcrypt = require("bcrypt");
+import bcrypt from "bcrypt";
 
 // Importing the third-party package "validator" to validate email and password
-const validator = require("validator");
+// const validator = require("validator");
+import validator from "validator";
 
 const user_schema = new Schema({
     email: {
@@ -135,4 +140,5 @@ user_schema.statics.set_booru_header = async function (username, new_header) {
     return result;
 }
 
-module.exports = mongoose.model("User", user_schema);
+// module.exports = mongoose.model("User", user_schema);
+export default mongoose.model("User", user_schema);

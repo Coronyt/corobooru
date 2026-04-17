@@ -1,7 +1,9 @@
-const mongoose = require("mongoose");
+// const mongoose = require("mongoose");
+import mongoose from "mongoose";
 const Schema = mongoose.Schema;
 
-const Image = require("./schemas/Image");
+// const Image = require("./schemas/Image");
+import Image from "./schemas/Image.js";
 
 const booru_schema = new Schema({
     owner: {
@@ -24,4 +26,5 @@ const booru_schema = new Schema({
     },
 }, { collection: "_boorus" });
 
-module.exports = mongoose.model("Booru", booru_schema);
+// module.exports = mongoose.model("Booru", booru_schema);
+export default mongoose.model("Booru", booru_schema);

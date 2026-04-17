@@ -1,11 +1,23 @@
-const express = require("express");
+// const express = require("express");
+import express from "express";
 const router = express.Router();
 
-const {
-    upload
-} = require("../middleware/mult-engine");
+// const {
+//     upload
+// } = require("../middleware/mult-engine");
+import { upload } from "../middleware/mult-engine.js";
 
-const {
+// const {
+//     assign_banner,
+//     find_banner,
+//     set_booru_header,
+//     upload_to_booru,
+//     assign_to_booru,
+//     find_booru,
+//     find_img_full,
+//     find_img_thumb
+// } = require("../controllers/mult-controllers");
+import {
     assign_banner,
     find_banner,
     set_booru_header,
@@ -14,7 +26,7 @@ const {
     find_booru,
     find_img_full,
     find_img_thumb
-} = require("../controllers/mult-controllers");
+} from "../controllers/mult-controllers.js";
 
 // TODO - Just making a note here cause I will need to handle this later ... MUST check that the file is an IMAGE before allowing any uploads
     // I'd think I can hopefully handle this on the front-end? If not than maybe the controller func or here as a last resort ... or in the upload engine itself
@@ -38,4 +50,5 @@ router.get("/find/booru/:user", find_booru); // Will return a copy of the user's
 router.get("/find/booru/:user/imgs_full/:id", find_img_full); // Full image by _id
 router.get("/find/booru/:user/imgs_thumb/:id", find_img_thumb); // Thumbnail by _id
 
-module.exports = router;
+// module.exports = router;
+export default router;

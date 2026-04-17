@@ -1,13 +1,16 @@
-const User = require("../models/User");
-const mongoose = require("mongoose");
+// const User = require("../models/User");
+// const mongoose = require("mongoose");
+import User from "../models/User.js";
+import mongoose from "mongoose";
 
 // Importing the third-party package "JWT" to create and manage web tokens
-const jwt = require("jsonwebtoken");
+// const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
 
 // Auxiliary function for creating user tokens
     // Accepts MongoDB ID as arg
 const sign_token = (_id) => {
-    return jwt.sign({_id}, import.meta.env.SECRET, {expiresIn: "14d"});
+    return jwt.sign({_id}, process.env.SECRET, {expiresIn: "14d"});
 }
 
 // Login user
@@ -37,7 +40,11 @@ const signup_user = async (req, res) => {
     }
 }
 
-module.exports = {
+// module.exports = {
+//     login_user,
+//     signup_user
+// }
+export {
     login_user,
     signup_user
 }
