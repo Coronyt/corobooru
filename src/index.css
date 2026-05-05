@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
 
+@import "tailwindcss";
+
 /* Light theme "Soma" (default) */
 :root {
   --important: rgba(255, 50, 220, 0.35);
@@ -91,55 +93,39 @@ footer h4 { /* TODO - Temp selector */
 
 /* Navbar styles */
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.6em;
-  max-height: 2em;
-  min-height: 2em;
+  @apply flex justify-between -mb-2 font-bold lowercase;
 }
 
 .navbar a {
-  text-decoration: none;
+  @apply mt-4;
 }
 
 .navbar .title {
-  font-size: x-small;
-  margin-left: 1.6em;
-  transition: all 0.1s;
+  @apply text-2xl ml-5 duration-100;
 }
 
 .navbar .title:hover {
-  transform: translateY(-0.2em);
+  @apply -translate-y-1;
 }
 
 .navbar .logged-out {
-  display: flex;
-  margin-right: 1em;
-  padding: 0.2em;
+  @apply flex mr-5;
 }
 
 .navbar .logged-out a {
-  font-size: small;
-  margin-left: 1.3em;
-  text-transform: lowercase;
-  transition: all 0.1s;
+  @apply text-xl ml-5 duration-100;
 }
 
 .navbar .logged-out a:hover {
-  transform: translateY(-0.2em);
+  @apply -translate-y-1;
 }
 
 .navbar .logged-in {
-  display: flex;
-  margin-right: 1em;
-  margin-top: 0.8em;
-  transform: scale(1);
-  transition: all 0.3s;
+  @apply scale-135 relative top-6 right-4 duration-300;
 }
 
 .navbar .logged-in span:hover {
-  cursor: pointer;
-  transform: scale(1.1);
+  @apply cursor-pointer scale-110;
 }
 
 /* Landing styles */
